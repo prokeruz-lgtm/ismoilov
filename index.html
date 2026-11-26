@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#059669">
+  <meta name="description" content="Stadionda — mini futbol maydonlarini tezkor va qulay band qilish platformasi">
+  <title>Stadionda — Onlayn stadion band qilish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button class="brand" type="button" data-nav="stadiums" aria-label="Stadionda bosh sahifasi">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="currentColor"/><path d="M13 31V13h18v18H13Zm3-15v12h12V16H16Zm3 3h6v6h-6v-6Z" fill="white"/><circle cx="22" cy="22" r="3" fill="white"/></svg>
+        <span>Stadion<span>da</span></span>
+      </button>
+      <nav class="main-nav" aria-label="Asosiy bo‘limlar">
+        <button class="nav-link active" type="button" data-nav="stadiums">Stadionlar</button>
+        <button class="nav-link" type="button" data-nav="booking">Band qilish</button>
+        <button class="nav-link" type="button" data-nav="orders">Buyurtmalarim <span id="orders-badge" class="nav-badge" hidden>0</span></button>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Tungi rejimga o‘tish">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.1A8.5 8.5 0 0 1 8.9 4a8.5 8.5 0 1 0 11.1 11.1Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="stadiums-section" class="view active-view" aria-labelledby="stadiums-title">
+      <div class="hero">
+        <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
+        <div class="hero-copy">
+          <div class="hero-kicker"><span></span> Toshkent bo‘yicha 24/7</div>
+          <h1 id="stadiums-title">O‘yiningizni<br><em>ehtiyotsiz band qiling.</em></h1>
+          <p>Eng yaxshi mini futbol maydonlarini toping, qulay vaqtni tanlang va bir necha daqiqada o‘yinga tayyorlaning.</p>
+          <div class="quick-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+            <input id="hero-search" type="search" aria-label="Stadion yoki tumanni qidirish" placeholder="Stadion yoki tumanni izlang">
+            <button id="hero-search-button" type="button">Qidirish</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="stadium-count">6</strong><span>Mavjud stadion</span></div>
+          <div><strong id="today-slots-count">42+</strong><span>Bugungi bo‘sh soat</span></div>
+          <div><strong>24/7</strong><span>Onlayn band qilish</span></div>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div><span class="section-kicker">Maydonlar katalogi</span><h2>Stadionlarni tanlang</h2></div>
+        <button id="filter-toggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filtrlar
+        </button>
+      </div>
+
+      <div id="filter-panel" class="filter-panel">
+        <label class="search-field">
+          <span>Qidiruv</span>
+          <div class="input-with-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><input id="search-input" type="search" placeholder="Nomi, manzil yoki tuman"></div>
+        </label>
+        <label><span>Sig‘im</span><select id="capacity-filter"><option value="">Barchasi</option><option value="5x5">5x5</option><option value="6x6">6x6</option><option value="7x7">7x7</option></select></label>
+        <label><span>Maydon turi</span><select id="field-filter"><option value="">Barchasi</option><option value="Ochiq maydon">Ochiq maydon</option><option value="Yopiq maydon">Yopiq maydon</option></select></label>
+        <label><span>Sharoitlar</span><select id="amenity-filter"><option value="">Barchasi</option><option value="Dush">Dush</option><option value="Avtoturargoh">Avtoturargoh</option><option value="Wi-Fi">Wi-Fi</option><option value="LED projektor">LED projektor</option><option value="Kafe/Dam olish zonasi">Kafe</option></select></label>
+        <label><span>Saralash</span><select id="sort-filter"><option value="rating">Reyting bo‘yicha</option><option value="priceAsc">Arzondan qimmatga</option><option value="priceDesc">Qimmatdan arzonga</option></select></label>
+      </div>
+
+      <div id="stadiums-grid" class="stadiums-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="booking-section" class="view" aria-labelledby="booking-title"><div id="booking-content"></div></section>
+
+    <section id="orders-section" class="view" aria-labelledby="orders-title">
+      <div class="orders-heading">
+        <div><span class="section-kicker">Shaxsiy hisob</span><h1 id="orders-title">Buyurtmalarim</h1></div>
+      </div>
+      <div class="orders-toolbar">
+        <label class="search-field"><span>Qidiruv</span><div class="input-with-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><input id="orders-search" type="search" placeholder="Chek kodi yoki telefon raqami"></div></label>
+        <div class="status-filter" aria-label="Buyurtmalar holati">
+          <button type="button" class="status-chip active" data-status="all">Barchasi</button>
+          <button type="button" class="status-chip" data-status="active">Faol</button>
+          <button type="button" class="status-chip" data-status="cancelled">Bekor qilingan</button>
+        </div>
+      </div>
+      <div id="orders-list" class="orders-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><button class="brand footer-brand" type="button" data-nav="stadiums"><span class="footer-mark">S</span><span>Stadion<span>da</span></span></button><p>O‘yiningizni qulay rejalang.</p><span>© 2026 Stadionda</span></div></footer>
+
+  <div id="receipt-modal" class="modal receipt-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="receipt-title"><div class="modal-backdrop" data-close-modal="receipt-modal"></div><div id="receipt-shell" class="receipt-shell"><div id="receipt-content"></div></div></div>
+  <div id="cancel-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cancel-title"><div class="modal-backdrop" data-close-modal="cancel-modal"></div><div class="modal-card cancel-card"><button class="modal-close" type="button" data-close-modal="cancel-modal" aria-label="Yopish">×</button><div class="warning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.7 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/></svg></div><h2 id="cancel-title">Buyurtmani bekor qilasizmi?</h2><p>Bu amal buyurtmani bekor qiladi va tanlangan soatlar yana bo‘sh bo‘ladi.</p><div class="modal-actions"><button type="button" class="secondary-button" data-close-modal="cancel-modal">Ortga</button><button type="button" id="confirm-cancel-button" class="danger-button">Ha, bekor qilish</button></div></div></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/receipt.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

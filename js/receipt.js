@@ -1,0 +1,24 @@
+const ReceiptManager=(()=>{
+  const escape=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+  function formatMoney(value){return new Intl.NumberFormat("uz-UZ").format(value)+" so‘m"}
+  function formatDate(date){const [y,m,d]=date.split("-");const dt=new Date(`${y}-${m}-${d}T12:00:00`);return dt.toLocaleDateString("uz-UZ",{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}
+  function formatCreated(value){return new Date(value).toLocaleString("uz-UZ",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}
+  function detailsText(order){return `Stadionda — elektron chek\nChek: ${order.id}\nHolat: ${order.status=== "active"?"Tasdiqlangan":"Bekor qilingan"}\n\n${order.stadiumName}\n${order.stadiumAddress}\n${order.stadiumDistrict} tumani\n${order.fieldType} • ${order.capacity}\nTelefon: ${order.stadiumPhone}\n\nSana: ${formatDate(order.date)}\nKelish: ${order.arrivalTime} gacha yetib kelish\nO‘yin: ${order.startTime} — ${order.endTime}\nJami: ${order.totalHours} soat\n\nMijoz: ${order.customerName}\nTelefon: ${order.customerPhone}\nO‘yinchilar: ${order.playersCount}\nIzoh: ${order.notes||"Izoh yo‘q"}\n\nHisob: ${formatMoney(order.pricePerHour)} × ${order.totalHours} = ${formatMoney(order.totalPrice)}\nRasmiylashtirildi: ${formatCreated(order.createdAt)}`}
+  function open(order){if(!order)return;const content=document.getElementById("receipt-content");content.innerHTML=`
+    <article class="receipt-card">
+      <header class="receipt-top"><div class="receipt-brand"><span class="receipt-brand-mark">S</span><span>Stadion<span>da</span></span></div><div class="receipt-success"><i>✓</i>${order.status=== "active"?"Tasdiqlangan":"Bekor qilingan"}</div></header>
+      <div class="receipt-body">
+        <div class="receipt-code-row"><div><small>ELEKTRON CHEK</small><strong>${escape(order.id)}</strong></div><div class="qr-block" role="img" aria-label="Chek ${escape(order.id)} vizual kodi"></div></div>
+        <section class="receipt-section"><h3>Qayerda</h3><div class="receipt-grid"><div class="receipt-item"><span>Stadion</span><strong>${escape(order.stadiumName)}</strong></div><div class="receipt-item"><span>Manzil</span><strong>${escape(order.stadiumAddress)}</strong></div><div class="receipt-item"><span>Tuman</span><strong>${escape(order.stadiumDistrict)}</strong></div><div class="receipt-item"><span>Maydon / sig‘im</span><strong>${escape(order.fieldType)} • ${escape(order.capacity)}</strong></div><div class="receipt-item"><span>Telefon</span><strong>${escape(order.stadiumPhone)}</strong></div></div></section>
+        <section class="receipt-section"><h3>Qachon</h3><div class="receipt-grid"><div class="receipt-item"><span>O‘yin sanasi</span><strong>${escape(formatDate(order.date))}</strong></div><div class="receipt-item"><span>Kelish vaqti</span><strong>${escape(order.arrivalTime)} gacha yetib kelish</strong></div><div class="receipt-item"><span>O‘yin oralig‘i</span><strong>${escape(order.startTime)} — ${escape(order.endTime)}</strong></div><div class="receipt-item"><span>Jami</span><strong>${order.totalHours} soat</strong></div></div></section>
+        <section class="receipt-section"><h3>O‘yin va mijoz</h3><div class="receipt-grid"><div class="receipt-item"><span>Mijoz</span><strong>${escape(order.customerName)}</strong></div><div class="receipt-item"><span>Telefon</span><strong>${escape(order.customerPhone)}</strong></div><div class="receipt-item"><span>O‘yinchilar</span><strong>${order.playersCount} kishi</strong></div><div class="receipt-item"><span>Izoh</span><strong>${escape(order.notes||"Izoh yo‘q")}</strong></div><div class="receipt-item"><span>Rasmiylashtirilgan</span><strong>${escape(formatCreated(order.createdAt))}</strong></div></div></section>
+        <div class="receipt-total"><span>${formatMoney(order.pricePerHour)} × ${order.totalHours} soat</span><strong>${formatMoney(order.totalPrice)}</strong></div>
+      </div>
+      <div class="receipt-actions"><button type="button" class="secondary-button" data-receipt-print>Chekni chop etish / PDF</button><button type="button" class="secondary-button" data-receipt-copy>"Tafsilotlarni nusxalash"</button><button type="button" class="primary-button" data-nav="orders">Buyurtmalarimga o‘tish</button></div>
+    </article>`;
+    content.dataset.orderId=order.id;document.getElementById("receipt-modal").classList.add("open");document.getElementById("receipt-modal").setAttribute("aria-hidden","false");
+  }
+  function copy(order){navigator.clipboard?.writeText(detailsText(order)).then(()=>window.App?.showToast("Chek tafsilotlari nusxalandi")).catch(()=>window.App?.showToast("Nusxalab bo‘lmadi","error"))}
+  function close(){const modal=document.getElementById("receipt-modal");modal.classList.remove("open");modal.setAttribute("aria-hidden","true")}
+  return {open,copy,close,detailsText,escape};
+})();
